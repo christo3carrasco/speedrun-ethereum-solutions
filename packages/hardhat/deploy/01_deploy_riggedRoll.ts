@@ -1,4 +1,4 @@
-import { deployScript } from "../rocketh/deploy.js";
+import { artifacts, deployScript } from "../rocketh/deploy.js";
 
 export default deployScript(
   async env => {
@@ -6,11 +6,11 @@ export default deployScript(
     const diceGameAddress = diceGame.address;
 
     // Uncomment to deploy RiggedRoll contract
-    // const riggedRoll = await env.deploy("RiggedRoll", {
-    //   account: env.namedAccounts.deployer,
-    //   artifact: artifacts.RiggedRoll,
-    //   args: [diceGameAddress],
-    // });
+    const riggedRoll = await env.deploy("RiggedRoll", {
+      account: env.namedAccounts.deployer,
+      artifact: artifacts.RiggedRoll,
+      args: [diceGameAddress],
+    });
 
     // Please replace the text "Your Address" with your own address.
     // try {
